@@ -16,10 +16,10 @@
     $activeMenu = $active ?? '';
     $navItems = $isAuditor
         ? [
-            ['key' => 'ringkasan', 'label' => 'Ringkasan Audit', 'href' => '#'],
-            ['key' => 'audit-logs', 'label' => 'Log Aktivitas Sistem', 'href' => '#'],
-            ['key' => 'keuangan', 'label' => 'Keuangan Makro', 'href' => '#'],
-            ['key' => 'staf', 'label' => 'Manajemen Staf', 'href' => '#'],
+            ['key' => 'ringkasan', 'label' => 'Ringkasan Audit', 'href' => Route::has('auditor.dashboard') ? route('auditor.dashboard') : '#'],
+            ['key' => 'audit-logs', 'label' => 'Log Aktivitas Sistem', 'href' => Route::has('auditor.logs.index') ? route('auditor.logs.index') : '#'],
+            ['key' => 'keuangan', 'label' => 'Keuangan Makro', 'href' => Route::has('auditor.finance.index') ? route('auditor.finance.index') : '#'],
+            ['key' => 'staf', 'label' => 'Manajemen Staf', 'href' => Route::has('auditor.staff.index') ? route('auditor.staff.index') : '#'],
         ]
         : [
             ['key' => 'ringkasan', 'label' => 'Ringkasan', 'href' => Route::has('amil.dashboard') ? route('amil.dashboard') : '#'],
