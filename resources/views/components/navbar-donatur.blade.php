@@ -1,14 +1,20 @@
 @props([
     'active' => null,
-    'brandHref' => '/',
-    'kampanyeHref' => '/',
-    'privasiHref' => '#',
+    'brandHref' => null,
+    'kampanyeHref' => null,
+    'privasiHref' => null,
 ])
+
+@php
+    $resolvedBrandHref = $brandHref ?? (Route::has('home') ? route('home') : '/');
+    $resolvedKampanyeHref = $kampanyeHref ?? (Route::has('home') ? route('home') : '/');
+    $resolvedPrivasiHref = $privasiHref ?? (Route::has('donatur.privacy') ? route('donatur.privacy') : '#');
+@endphp
 
 <header {{ $attributes->merge(['class' => 'bg-primary-dark border-b border-primary text-white']) }}>
     <div class="max-w-container mx-auto px-4 sm:px-8 py-4">
         <div class="flex items-center justify-between gap-4">
-            <a href="{{ $brandHref }}" class="inline-flex items-center gap-2.5 rounded-btn focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <a href="{{ $resolvedBrandHref }}" class="inline-flex items-center gap-2.5 rounded-btn focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
                 <span class="size-9 rounded-full bg-accent flex items-center justify-center shrink-0">
                     <img src="{{ asset('assets/icons/brand-shield.svg') }}" width="20" height="20" alt="" class="shrink-0">
                 </span>
@@ -17,13 +23,13 @@
 
             <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-6">
                 <a
-                    href="{{ $kampanyeHref }}"
+                    href="{{ $resolvedKampanyeHref }}"
                     class="text-sm font-semibold leading-5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent {{ $active === 'kampanye' ? 'text-white border-b-2 border-accent pb-1.5 pt-1' : 'text-white/85 hover:text-white py-1' }}"
                 >
                     Kampanye
                 </a>
                 <a
-                    href="{{ $privasiHref }}"
+                    href="{{ $resolvedPrivasiHref }}"
                     class="text-sm font-semibold leading-5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent {{ $active === 'privasi' ? 'text-white border-b-2 border-accent pb-1.5 pt-1' : 'text-white/85 hover:text-white py-1' }}"
                 >
                     Dasbor Privasi
@@ -96,13 +102,13 @@
 
         <nav id="mobile-nav-donatur" aria-label="Navigasi Mobile" class="hidden md:hidden pt-4 pb-2 border-t border-primary mt-4 flex flex-col gap-2">
             <a
-                href="{{ $kampanyeHref }}"
+                href="{{ $resolvedKampanyeHref }}"
                 class="px-3 py-2.5 rounded-btn text-sm font-semibold transition-colors {{ $active === 'kampanye' ? 'bg-primary text-white border-l-4 border-accent' : 'text-white/85 hover:bg-primary/60 hover:text-white' }}"
             >
                 Kampanye
             </a>
             <a
-                href="{{ $privasiHref }}"
+                href="{{ $resolvedPrivasiHref }}"
                 class="px-3 py-2.5 rounded-btn text-sm font-semibold transition-colors {{ $active === 'privasi' ? 'bg-primary text-white border-l-4 border-accent' : 'text-white/85 hover:bg-primary/60 hover:text-white' }}"
             >
                 Dasbor Privasi
