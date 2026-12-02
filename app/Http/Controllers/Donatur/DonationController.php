@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Donatur;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Donatur\ConfirmPaymentRequest;
 use App\Http\Requests\Donatur\StoreDonationRequest;
 use App\Models\Campaign;
 use App\Models\Donation;
@@ -70,13 +71,11 @@ class DonationController extends Controller
         ]);
     }
 
-    public function confirmPayment(Request $request, Donation $donation, AuditLogger $auditLogger): RedirectResponse
+    public function confirmPayment(ConfirmPaymentRequest $request, Donation $donation, AuditLogger $auditLogger): RedirectResponse
     {
         abort_unless($donation->donatur_id === $request->user()->id, 403);
 
-        $validated = $request->validate([
-            'metode' => ['required', 'string', 'in:QRIS,Virtual Account,Transfer Bank'],
-        ]);
+        $validated = $request->validated();
 
         $baseRef = Str::contains((string) $donation->payment_ref, ' · ')
             ? Str::after((string) $donation->payment_ref, ' · ')
