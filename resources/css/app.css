@@ -31,3 +31,7 @@
     --color-warning-soft: #FBF3E0;
     --color-warning-ink: #784F0B;
 }
+
+[x-cloak] {
+    display: none !important;
+}

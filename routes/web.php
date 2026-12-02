@@ -7,7 +7,7 @@ Route::get('/', function () {
 });
 
 if (app()->environment('local')) {
-    Route::get('/dev/components', function () {
+    Route::get('/dev/komponen', function () {
         return view('dev.components');
-    })->name('dev.components');
+    })->name('dev.komponen');
 }

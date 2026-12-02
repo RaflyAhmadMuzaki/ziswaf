@@ -192,6 +192,62 @@
         </section>
 
         <section class="space-y-4">
+            <h2 class="text-xl font-semibold tracking-[-0.01px] text-ink">Stat Card (Back-Office)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <x-stat-card
+                    label="Total Dana Terkumpul"
+                    value="Rp 229.800.000"
+                    note="+18% dibanding bulan lalu"
+                    tone="primary"
+                />
+                <x-stat-card
+                    label="Status Kriptografi"
+                    value="AES-256-GCM"
+                    note="Rotasi kunci terjaga"
+                    tone="privacy"
+                    :monospaceNote="true"
+                />
+                <x-stat-card
+                    label="Akses Tidak Sah Diblokir"
+                    value="14 Percobaan"
+                    note="Seluruhnya ditolak oleh RBAC"
+                    tone="danger"
+                />
+            </div>
+        </section>
+
+        <section class="space-y-4">
+            <h2 class="text-xl font-semibold tracking-[-0.01px] text-ink">Preview Sidebar Back-Office</h2>
+            <div class="border border-surface-border rounded-card overflow-hidden grid grid-cols-1 md:grid-cols-4 bg-surface">
+                <div class="bg-primary-dark text-white p-5 flex flex-col justify-between gap-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-2.5">
+                            <span class="size-8 rounded-full bg-accent flex items-center justify-center shrink-0">
+                                <img src="{{ asset('assets/icons/brand-shield.svg') }}" width="16" height="16" alt="" class="shrink-0">
+                            </span>
+                            <span class="text-sm font-semibold">Back-Office Amil</span>
+                        </div>
+                        <div class="space-y-1 text-xs font-semibold">
+                            <div class="px-3 py-2 rounded-btn bg-primary border-l-4 border-accent text-white">Ringkasan</div>
+                            <div class="px-3 py-2 rounded-btn text-white/80">Kampanye</div>
+                            <div class="px-3 py-2 rounded-btn text-white/80">Transaksi Masuk</div>
+                            <div class="px-3 py-2 rounded-btn text-white/80">Laporan Penyaluran</div>
+                        </div>
+                    </div>
+                    <div class="rounded-btn bg-primary/60 border border-primary px-3 py-2 space-y-0.5">
+                        <div class="font-mono text-[11px] font-semibold text-accent uppercase">ANTI-TAJASSUS RBAC</div>
+                        <div class="text-xs text-white/90">Role: Amil Penyalur</div>
+                    </div>
+                </div>
+                <div class="md:col-span-3 p-6 flex flex-col justify-center gap-2">
+                    <span class="font-mono text-xs text-privacy">layouts/backoffice.blade.php</span>
+                    <h3 class="text-lg font-semibold text-ink">Shell Sidebar Hijau Tua &amp; Badge Peran</h3>
+                    <p class="text-sm text-ink-muted">Mendukung peran Amil Penyalur dan Auditor Sistem secara responsif dengan Alpine.js.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-4">
             <h2 class="text-xl font-semibold tracking-[-0.01px] text-ink">Empty State</h2>
             <x-empty-state
                 title="Belum ada riwayat donasi"
