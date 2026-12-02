@@ -1,7 +1,10 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\PublicTransparencyController;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/laporan-transparansi', [PublicTransparencyController::class, 'index'])->name('transparency.index');
 
 require __DIR__ . '/donatur.php';
 require __DIR__ . '/amil.php';

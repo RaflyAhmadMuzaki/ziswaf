@@ -28,6 +28,14 @@
                 >
                     Kampanye
                 </a>
+                @if (Route::has('transparency.index'))
+                    <a
+                        href="{{ route('transparency.index') }}"
+                        class="text-sm font-semibold leading-5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent {{ $active === 'transparansi' ? 'text-white border-b-2 border-accent pb-1.5 pt-1' : 'text-white/85 hover:text-white py-1' }}"
+                    >
+                        Transparansi
+                    </a>
+                @endif
                 <a
                     href="{{ $resolvedPrivasiHref }}"
                     class="text-sm font-semibold leading-5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent {{ $active === 'privasi' ? 'text-white border-b-2 border-accent pb-1.5 pt-1' : 'text-white/85 hover:text-white py-1' }}"
