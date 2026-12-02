@@ -22,11 +22,11 @@
             ['key' => 'staf', 'label' => 'Manajemen Staf', 'href' => '#'],
         ]
         : [
-            ['key' => 'ringkasan', 'label' => 'Ringkasan', 'href' => '#'],
-            ['key' => 'kampanye', 'label' => 'Kampanye', 'href' => '#'],
-            ['key' => 'transaksi', 'label' => 'Transaksi Masuk', 'href' => '#'],
-            ['key' => 'penyaluran', 'label' => 'Laporan Penyaluran', 'href' => '#'],
-            ['key' => 'pengaturan', 'label' => 'Pengaturan Zakat', 'href' => '#'],
+            ['key' => 'ringkasan', 'label' => 'Ringkasan', 'href' => Route::has('amil.dashboard') ? route('amil.dashboard') : '#'],
+            ['key' => 'kampanye', 'label' => 'Kampanye', 'href' => Route::has('amil.campaigns.index') ? route('amil.campaigns.index') : '#'],
+            ['key' => 'transaksi', 'label' => 'Transaksi Masuk', 'href' => Route::has('amil.transactions.index') ? route('amil.transactions.index') : '#'],
+            ['key' => 'penyaluran', 'label' => 'Laporan Penyaluran', 'href' => Route::has('amil.distributions.index') ? route('amil.distributions.index') : '#'],
+            ['key' => 'pengaturan', 'label' => 'Pengaturan Zakat', 'href' => Route::has('amil.settings.edit') ? route('amil.settings.edit') : '#'],
         ];
 @endphp
 <body x-data="{ sidebarOpen: false }" class="min-h-full bg-surface text-ink font-sans antialiased">
