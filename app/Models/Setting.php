@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Setting extends Model
 {
@@ -12,11 +13,12 @@ class Setting extends Model
 
     protected $keyType = 'string';
 
-    public $timestamps = false;
+    public $timestamps = true;
 
     protected $fillable = [
         'key',
         'value',
+        'updated_by',
     ];
 
     protected $hidden = [];
@@ -24,5 +26,10 @@ class Setting extends Model
     protected function casts(): array
     {
         return [];
+    }
+
+    public function updater(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'updated_by');
     }
 }

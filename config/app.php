@@ -95,9 +95,13 @@ return [
     |
     */
 
-    'cipher' => 'AES-256-CBC',
+    // ETHICS: Menggunakan AES-256-GCM (authenticated encryption) agar integritas dan kerahasiaan data sensitif terjaga.
+    'cipher' => 'AES-256-GCM',
 
     'key' => env('APP_KEY'),
+
+    // ETHICS: Kunci blind index dipisahkan dari APP_KEY untuk isolasi domain kriptografi.
+    'blind_index_key' => env('BLIND_INDEX_KEY'),
 
     'previous_keys' => [
         ...array_filter(

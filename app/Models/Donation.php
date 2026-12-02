@@ -21,6 +21,7 @@ class Donation extends Model
         'status',
         'payment_ref',
         'verified_by',
+        'alasan_tolak',
     ];
 
     // ETHICS: Ciphertext pesan doa dan ID donatur disembunyikan dari serialisasi default untuk melindungi kerahasiaan niat dan identitas donatur (larangan tajassus).
@@ -35,6 +36,8 @@ class Donation extends Model
             'nominal' => 'decimal:2',
             'is_anonymous' => 'boolean',
             'hide_amount' => 'boolean',
+            // ETHICS: Pesan doa dienkripsi otomatis memakai AES-256-GCM sehingga hanya amil berwenang yang dapat mendekripsinya.
+            'pesan_doa_enc' => 'encrypted',
         ];
     }
 

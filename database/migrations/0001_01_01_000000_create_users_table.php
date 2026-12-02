@@ -10,19 +10,20 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            // ETHICS: Pseudonym unik (usr_anon_NNNN) dipakai untuk audit log dan aktivitas publik agar identitas asli tidak terekspos (larangan tajassus).
+            // ETHICS: Pseudonym unik (usr_anon_NNNN) dipakai pada audit log dan aktivitas publik agar identitas asli tidak terekspos (larangan tajassus).
             $table->string('pseudonym', 50)->unique();
             $table->enum('role', ['donatur', 'amil', 'auditor'])->default('donatur')->index();
-            // ETHICS: Data minimal (tanpa kolom NIK/KTP) dan nama/email disimpan dalam bentuk ciphertext terenkripsi (data minimization & hifz al-irdh).
+            // ETHICS: Data minimal tanpa kolom NIK dan identitas nama/email disimpan sebagai ciphertext terenkripsi (data minimization & hifz al-irdh).
             $table->text('nama_enc')->nullable();
             $table->text('email_enc')->nullable();
             // ETHICS: Blind index HMAC-SHA256 memungkinkan pencarian login tanpa menyimpan atau mengindeks email plaintext di database.
             $table->char('email_hash', 64)->nullable()->unique();
-            $table->string('password_hash');
+            $table->string('password');
             $table->string('status', 30)->default('active')->index();
+            $table->rememberToken();
+            $table->timestamps();
             // ETHICS: Penanda waktu anonimisasi mendukung hak penghapusan identitas (Right to be Forgotten).
             $table->timestamp('anonymized_at')->nullable();
-            $table->timestamps();
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {

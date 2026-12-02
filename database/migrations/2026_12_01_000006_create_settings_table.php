@@ -11,6 +11,8 @@ return new class extends Migration
         Schema::create('settings', function (Blueprint $table) {
             $table->string('key', 100)->primary();
             $table->text('value');
+            $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->timestamps();
         });
     }
 

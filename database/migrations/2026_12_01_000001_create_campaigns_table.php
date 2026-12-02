@@ -14,7 +14,7 @@ return new class extends Migration
             $table->enum('kategori', ['zakat', 'sedekah', 'wakaf'])->index();
             $table->text('deskripsi');
             $table->decimal('target_dana', 15, 2);
-            $table->string('status', 30)->default('active')->index();
+            $table->enum('status', ['aktif', 'selesai', 'draf'])->default('aktif')->index();
             $table->foreignId('created_by')->constrained('users')->restrictOnDelete();
             $table->timestamps();
         });

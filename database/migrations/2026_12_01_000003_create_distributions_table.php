@@ -13,8 +13,8 @@ return new class extends Migration
             $table->foreignId('campaign_id')->constrained('campaigns')->restrictOnDelete();
             $table->foreignId('amil_id')->constrained('users')->restrictOnDelete();
             $table->decimal('nominal', 15, 2);
-            // ETHICS: Penyaluran hanya mencatat kategori asnaf tanpa data pribadi mustahik (nama, NIK, alamat, atau foto) untuk menjaga kehormatan penerima dan mencegah tajassus.
-            $table->string('asnaf', 100)->index();
+            // ETHICS: Hanya kategori 8 asnaf yang dicatat tanpa data pribadi penerima manfaat untuk menjaga kehormatan mustahik (hifz al-irdh, hifz al-nafs, data minimization, larangan tajassus).
+            $table->enum('asnaf', ['fakir', 'miskin', 'amil', 'muallaf', 'riqab', 'gharim', 'fisabilillah', 'ibnu_sabil'])->index();
             $table->date('tanggal')->index();
             $table->text('keterangan')->nullable();
             $table->timestamps();
