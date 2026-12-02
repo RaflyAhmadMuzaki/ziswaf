@@ -1,7 +1,7 @@
 @props([
     'active' => null,
     'brandHref' => '/',
-    'kampanyeHref' => '#',
+    'kampanyeHref' => '/',
     'privasiHref' => '#',
 ])
 
@@ -28,6 +28,55 @@
                 >
                     Dasbor Privasi
                 </a>
+
+                @auth
+                    <div x-data="{ accountOpen: false }" class="relative">
+                        <button
+                            type="button"
+                            @click="accountOpen = !accountOpen"
+                            @click.outside="accountOpen = false"
+                            :aria-expanded="accountOpen.toString()"
+                            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-btn bg-primary/70 border border-primary text-xs font-semibold text-white hover:bg-primary transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                        >
+                            <span>Hamba Allah</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M6 9l6 6 6-6" />
+                            </svg>
+                        </button>
+
+                        <div
+                            x-show="accountOpen"
+                            x-cloak
+                            class="absolute right-0 mt-2 w-60 rounded-card bg-white border border-surface-border shadow-lg p-3 text-ink z-50 space-y-2"
+                        >
+                            <div class="px-2 py-1.5 border-b border-surface-border">
+                                <div class="text-xs font-semibold text-ink">Hamba Allah</div>
+                                <div class="font-mono text-xs text-ink-muted truncate">
+                                    {{ \App\Support\Masker::maskEmail(auth()->user()->email_enc) }}
+                                </div>
+                            </div>
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button
+                                    type="submit"
+                                    class="w-full text-left px-2 py-2 rounded-btn text-xs font-semibold text-danger-ink hover:bg-danger-soft transition-colors cursor-pointer"
+                                >
+                                    Keluar (Logout)
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                @else
+                    @if (Route::has('login'))
+                        <a
+                            href="{{ route('login') }}"
+                            class="inline-flex items-center px-4 py-2 rounded-btn bg-accent text-ink text-xs font-semibold hover:bg-accent-hover transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                        >
+                            Masuk
+                        </a>
+                    @endif
+                @endauth
+
                 {{ $actions ?? '' }}
             </nav>
 
@@ -58,11 +107,25 @@
             >
                 Dasbor Privasi
             </a>
-            @if (isset($actions))
-                <div class="pt-2 border-t border-primary/70">
-                    {{ $actions }}
+            @auth
+                <div class="pt-2 border-t border-primary/70 space-y-2">
+                    <div class="px-3 text-xs text-white/80 font-mono">
+                        {{ \App\Support\Masker::maskEmail(auth()->user()->email_enc) }}
+                    </div>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="w-full text-left px-3 py-2.5 rounded-btn text-sm font-semibold text-white bg-danger hover:bg-danger-ink transition-colors">
+                            Keluar (Logout)
+                        </button>
+                    </form>
                 </div>
-            @endif
+            @else
+                @if (Route::has('login'))
+                    <a href="{{ route('login') }}" class="px-3 py-2.5 rounded-btn text-sm font-semibold bg-accent text-ink">
+                        Masuk
+                    </a>
+                @endif
+            @endauth
         </nav>
     </div>
 </header>

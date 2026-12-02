@@ -98,6 +98,18 @@
 
                 @hasSection('sidebar_footer')
                     @yield('sidebar_footer')
+                @else
+                    @auth
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button
+                                type="submit"
+                                class="w-full px-3.5 py-2 rounded-btn border border-primary text-xs font-semibold text-white/90 hover:bg-primary hover:text-white transition-colors text-left cursor-pointer"
+                            >
+                                Keluar (Logout)
+                            </button>
+                        </form>
+                    @endauth
                 @endif
             </div>
         </aside>

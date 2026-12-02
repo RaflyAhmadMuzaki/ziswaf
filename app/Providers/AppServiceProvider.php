@@ -11,7 +11,10 @@ use App\Policies\AuditLogPolicy;
 use App\Policies\CampaignPolicy;
 use App\Policies\DistributionPolicy;
 use App\Policies\DonationPolicy;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -33,5 +36,15 @@ class AppServiceProvider extends ServiceProvider
 
         // ETHICS: Auditor hanya berhak melihat agregat makro dan audit log tanpa akses ke data pribadi donatur (larangan tajassus & data minimization).
         Gate::define('view-donor-pii', fn (User $user): bool => $user->role === 'amil');
+
+        RateLimiter::for('login', function (Request $request): Limit {
+            $email = mb_strtolower(trim((string) $request->input('email', '')));
+
+            return Limit::perMinute(5)->by($email . '|' . $request->ip());
+        });
+
+        RateLimiter::for('register', function (Request $request): Limit {
+            return Limit::perMinute(5)->by($request->ip());
+        });
     }
 }
