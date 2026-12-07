@@ -45,9 +45,9 @@ Tujuan pengembangan AmanahZis:
 
 ## Pemetaan Singkat Prinsip Etika Islam
 Rincian lengkap beserta path berkas kode (`// ETHICS:`) tersedia di `docs/ETHICS_MAPPING.md`:
-- **Amanah** (`QS An-Nisa:58 [VERIFIKASI TIM]`): Audit log berantai SHA-256, trigger append-only, pengecekan saldo penyaluran atomik, dan pemisahan peran RBAC.
-- **Larangan Tajassus** (`QS Al-Hujurat:12 [VERIFIKASI TIM]`): Auditor tidak dapat membuka PII donatur; staf Amil melihat data ter-mask; log hanya mencatat pseudonim.
-- **Sedekah Rahasia** (`QS Al-Baqarah:271 [VERIFIKASI TIM]`): Opsi donasi sebagai *Hamba Allah* dan sembunyikan nominal.
+- **Amanah** (`QS An-Nisa:58`): Audit log berantai SHA-256, trigger append-only, pengecekan saldo penyaluran atomik, dan pemisahan peran RBAC.
+- **Larangan Tajassus** (`QS Al-Hujurat:12`): Auditor tidak dapat membuka PII donatur; staf Amil melihat data ter-mask; log hanya mencatat pseudonim.
+- **Sedekah Rahasia** (`QS Al-Baqarah:271`): Opsi donasi sebagai *Hamba Allah* dan sembunyikan nominal.
 - **Data Minimization, *Hifz al-Irdh*, *Hifz al-Mal*, *Hifz al-Nafs***: Tidak ada penyimpanan NIK, penyaluran hanya mencatat kategori 8 asnaf tanpa identitas pribadi penerima, serta kalkulator zakat tidak menyimpan data harta ke server.
 
 ## Cara Instalasi
