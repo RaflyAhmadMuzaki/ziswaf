@@ -90,19 +90,33 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div class="space-y-2">
                             <label class="block text-xs font-medium text-ink-muted">Kategori</label>
-                            <select name="kategori" class="w-full rounded-btn bg-white border border-surface-border px-4 py-3 text-sm text-ink">
-                                @foreach (['zakat' => 'Zakat', 'sedekah' => 'Sedekah', 'wakaf' => 'Wakaf'] as $val => $lbl)
-                                    <option value="{{ $val }}" @selected($campaign->kategori === $val)>{{ $lbl }}</option>
-                                @endforeach
-                            </select>
+                            <div class="relative">
+                                <select name="kategori" class="w-full appearance-none rounded-btn bg-white border border-surface-border pl-4 pr-10 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-primary">
+                                    @foreach (['zakat' => 'Zakat', 'sedekah' => 'Sedekah', 'wakaf' => 'Wakaf'] as $val => $lbl)
+                                        <option value="{{ $val }}" @selected($campaign->kategori === $val)>{{ $lbl }}</option>
+                                    @endforeach
+                                </select>
+                                <span class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-ink-muted" aria-hidden="true">
+                                    <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+                                        <path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </span>
+                            </div>
                         </div>
                         <div class="space-y-2">
                             <label class="block text-xs font-medium text-ink-muted">Status</label>
-                            <select name="status" class="w-full rounded-btn bg-white border border-surface-border px-4 py-3 text-sm text-ink">
-                                @foreach (['aktif' => 'Aktif', 'selesai' => 'Selesai', 'draf' => 'Draf'] as $val => $lbl)
-                                    <option value="{{ $val }}" @selected($campaign->status === $val)>{{ $lbl }}</option>
-                                @endforeach
-                            </select>
+                            <div class="relative">
+                                <select name="status" class="w-full appearance-none rounded-btn bg-white border border-surface-border pl-4 pr-10 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-primary">
+                                    @foreach (['aktif' => 'Aktif', 'selesai' => 'Selesai', 'draf' => 'Draf'] as $val => $lbl)
+                                        <option value="{{ $val }}" @selected($campaign->status === $val)>{{ $lbl }}</option>
+                                    @endforeach
+                                </select>
+                                <span class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-ink-muted" aria-hidden="true">
+                                    <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+                                        <path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </span>
+                            </div>
                         </div>
                     </div>
                     <x-input name="target_dana" type="number" label="Target Dana (Rp)" :value="(int) $campaign->target_dana" :monospace="true" :required="true" />
@@ -123,22 +137,36 @@
         <form method="POST" action="{{ route('amil.campaigns.store') }}" class="space-y-4">
             @csrf
             <x-input name="judul" label="Judul Kampanye" placeholder="Contoh: Pembangunan Masjid Desa" :required="true" />
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="space-y-2">
                     <label class="block text-xs font-medium text-ink-muted">Kategori</label>
-                    <select name="kategori" class="w-full rounded-btn bg-white border border-surface-border px-4 py-3 text-sm text-ink">
-                        <option value="zakat">Zakat</option>
-                        <option value="sedekah">Sedekah</option>
-                        <option value="wakaf">Wakaf</option>
-                    </select>
+                    <div class="relative">
+                        <select name="kategori" class="w-full appearance-none rounded-btn bg-white border border-surface-border pl-4 pr-10 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-primary">
+                            <option value="zakat">Zakat</option>
+                            <option value="sedekah">Sedekah</option>
+                            <option value="wakaf">Wakaf</option>
+                        </select>
+                        <span class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-ink-muted" aria-hidden="true">
+                            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </span>
+                    </div>
                 </div>
                 <div class="space-y-2">
                     <label class="block text-xs font-medium text-ink-muted">Status</label>
-                    <select name="status" class="w-full rounded-btn bg-white border border-surface-border px-4 py-3 text-sm text-ink">
-                        <option value="aktif">Aktif</option>
-                        <option value="draf">Draf</option>
-                        <option value="selesai">Selesai</option>
-                    </select>
+                    <div class="relative">
+                        <select name="status" class="w-full appearance-none rounded-btn bg-white border border-surface-border pl-4 pr-10 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-primary">
+                            <option value="aktif">Aktif</option>
+                            <option value="draf">Draf</option>
+                            <option value="selesai">Selesai</option>
+                        </select>
+                        <span class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-ink-muted" aria-hidden="true">
+                            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </span>
+                    </div>
                 </div>
             </div>
             <x-input name="target_dana" type="number" label="Target Dana (Rp)" placeholder="100000000" :monospace="true" :required="true" />
